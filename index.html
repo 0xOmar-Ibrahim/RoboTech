@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RoboTech | Robotics World</title>
+<meta name="description" content="Discover industrial, medical and educational robots.">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/script.js" defer></script>
+</head>
+<body>
+<nav>
+<span class="brand">RoboTech</span>
+<div class="links">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#robots">Robots</a>
+<a href="#contact">Contact</a>
+</div>
+<button id="theme-button">Dark Mode</button>
+</nav>
+<header id="home">
+<div class="text">
+<h1>The World of Robotics</h1>
+<p id="welcome"></p>
+<button class="main-button" onclick="document.querySelector('#hero-note').textContent = 'A robot is a machine that can sense, think and act.'">What is a robot?</button>
+<p id="hero-note"></p>
+</div>
+<img src="images/robot-hero.svg" alt="Friendly robot illustration">
+</header>
+<main>
+<section id="about">
+<h2>About Robotics</h2>
+<p>Robotics combines mechanics, electronics and programming to build machines that work in factories, hospitals, warehouses and schools.</p>
+<ul>
+<li><strong>Sense:</strong> sensors collect information about the world.</li>
+<li><strong>Think:</strong> a controller runs the program and makes decisions.</li>
+<li><strong>Act:</strong> motors move the robot to do the job.</li>
+</ul>
+</section>
+<section id="robots">
+<h2>Our Robots</h2>
+<div id="filters">
+<button class="filter-button active">All</button>
+<button class="filter-button">Industrial</button>
+<button class="filter-button">Medical</button>
+<button class="filter-button">Educational</button>
+</div>
+<p id="robot-count"></p>
+<p id="like-count"></p>
+<div id="robot-list"></div>
+</section>
+<section id="contact">
+<h2>Contact Us</h2>
+<form id="contact-form">
+<label for="name">Name</label>
+<input id="name" name="name" type="text">
+<label for="email">Email</label>
+<input id="email" name="email" type="email">
+<label for="topic">Topic</label>
+<select id="topic" name="topic">
+<option>General question</option>
+<option>Robot projects</option>
+<option>Training</option>
+</select>
+<label for="message">Message</label>
+<textarea id="message" name="message"></textarea>
+<button type="button" id="send-button" class="main-button">Send Message</button>
+<p id="form-message"></p>
+</form>
+</section>
+</main>
+<footer>
+<p>&copy; 2026 RoboTech. All rights reserved.</p>
+</footer>
+<script>
+const siteName = 'RoboTech';
+
+function setWelcome() {
+  document.querySelector('#welcome').textContent = 'Welcome to ' + siteName + '! Explore the robots that shape our future.';
+}
+
+setWelcome();
+</script>
+</body>
+</html>

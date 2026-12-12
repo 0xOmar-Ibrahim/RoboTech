@@ -1,0 +1,314 @@
+body {
+  margin: 0;
+  font-family: Helvetica, Arial, sans-serif;
+  background-color: #f4f7fb;
+  color: #1f2937;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 75px;
+  padding: 0 40px;
+  background-color: #0b1f3a;
+}
+
+nav .brand {
+  color: white;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 0 15px;
+}
+
+nav a:hover {
+  color: #38bdf8;
+}
+
+#theme-button {
+  background-color: #38bdf8;
+  color: #0b1f3a;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#theme-button:hover {
+  background-color: white;
+}
+
+header {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 60px 40px;
+  background-color: #0f2b4d;
+  color: white;
+}
+
+header .text {
+  width: 42%;
+}
+
+header h1 {
+  font-size: 46px;
+  margin: 0 0 15px 0;
+}
+
+header p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+header img {
+  width: 40%;
+  border-radius: 20px;
+}
+
+#hero-note {
+  color: #bae6fd;
+  font-weight: bold;
+}
+
+.main-button {
+  background-color: #38bdf8;
+  color: #0b1f3a;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 26px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.main-button:hover {
+  background-color: #0ea5e9;
+}
+
+section {
+  padding: 60px 80px;
+  text-align: center;
+}
+
+section h2 {
+  font-size: 34px;
+  margin: 0 0 20px 0;
+}
+
+#about p {
+  max-width: 700px;
+  margin: 0 auto 20px auto;
+  line-height: 1.7;
+}
+
+#about ul {
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: left;
+  line-height: 2;
+}
+
+.filter-button {
+  background-color: white;
+  color: #0f2b4d;
+  border: 2px solid #0f2b4d;
+  border-radius: 20px;
+  padding: 8px 22px;
+  margin: 5px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.filter-button:hover {
+  background-color: #dbeafe;
+}
+
+.filter-button.active {
+  background-color: #0f2b4d;
+  color: white;
+}
+
+#robot-count,
+#like-count {
+  margin: 8px 0;
+  font-weight: bold;
+}
+
+#robot-list {
+  margin-top: 20px;
+}
+
+.card {
+  display: inline-block;
+  vertical-align: top;
+  box-sizing: border-box;
+  width: 28%;
+  min-width: 240px;
+  margin: 1.5%;
+  padding: 15px;
+  text-align: left;
+  background-color: white;
+  border: 1px solid #d5deea;
+  border-radius: 14px;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.card h3 {
+  margin: 12px 0 8px 0;
+}
+
+.tag {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.card p {
+  line-height: 1.5;
+}
+
+.like-button {
+  background-color: white;
+  color: #ef4444;
+  border: 2px solid #ef4444;
+  border-radius: 8px;
+  padding: 6px 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.like-button:hover {
+  background-color: #fee2e2;
+}
+
+.like-button.liked {
+  background-color: #ef4444;
+  color: white;
+}
+
+#contact-form {
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+#contact-form label {
+  display: block;
+  margin: 15px 0 6px 0;
+  font-weight: bold;
+}
+
+#contact-form input,
+#contact-form select,
+#contact-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  font-size: 16px;
+  font-family: Helvetica, Arial, sans-serif;
+  background-color: white;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+#contact-form textarea {
+  height: 120px;
+}
+
+#contact-form .focused {
+  border-color: #0ea5e9;
+  background-color: #f0f9ff;
+}
+
+#send-button {
+  margin-top: 20px;
+}
+
+#form-message {
+  font-weight: bold;
+}
+
+#form-message.error {
+  color: #dc2626;
+}
+
+#form-message.success {
+  color: #16a34a;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  background-color: #0b1f3a;
+  color: white;
+}
+
+footer p {
+  margin: 0;
+}
+
+body.dark {
+  background-color: #0b1220;
+  color: #e5e7eb;
+}
+
+body.dark .card {
+  background-color: #16213a;
+  border-color: #2a3a5c;
+}
+
+body.dark .tag {
+  background-color: #1e3a8a;
+  color: #bfdbfe;
+}
+
+body.dark .filter-button {
+  background-color: #16213a;
+  color: white;
+  border-color: #38bdf8;
+}
+
+body.dark .filter-button:hover {
+  background-color: #1e2d4d;
+}
+
+body.dark .filter-button.active {
+  background-color: #38bdf8;
+  color: #0b1f3a;
+}
+
+body.dark .like-button {
+  background-color: #16213a;
+}
+
+body.dark .like-button.liked {
+  background-color: #ef4444;
+}
+
+body.dark #contact-form input,
+body.dark #contact-form select,
+body.dark #contact-form textarea {
+  background-color: #16213a;
+  color: #e5e7eb;
+  border-color: #2a3a5c;
+}
+
+body.dark #contact-form .focused {
+  background-color: #1e2d4d;
+  border-color: #38bdf8;
+}
