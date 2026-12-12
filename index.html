@@ -18,14 +18,14 @@
 <a href="#robots">Robots</a>
 <a href="#contact">Contact</a>
 </div>
-<button id="theme-button">Dark Mode</button>
+<button type="button" id="theme-button">Dark Mode</button>
 </nav>
 <header id="home">
 <div class="text">
 <h1>The World of Robotics</h1>
 <p id="welcome"></p>
 <!-- JavaScript way 1: inline (inside the onclick attribute) -->
-<button class="main-button" onclick="document.querySelector('#hero-note').textContent = 'A robot is a machine that can sense, think and act.'">What is a robot?</button>
+<button type="button" class="main-button" onclick="document.querySelector('#hero-note').textContent = 'A robot is a machine that can sense, think and act.'">What is a robot?</button>
 <p id="hero-note"></p>
 </div>
 <img src="images/robot-hero.svg" alt="Friendly robot illustration">
@@ -43,10 +43,10 @@
 <section id="robots">
 <h2>Our Robots</h2>
 <div id="filters">
-<button class="filter-button active">All</button>
-<button class="filter-button">Industrial</button>
-<button class="filter-button">Medical</button>
-<button class="filter-button">Educational</button>
+<button type="button" class="filter-button active">All</button>
+<button type="button" class="filter-button">Industrial</button>
+<button type="button" class="filter-button">Medical</button>
+<button type="button" class="filter-button">Educational</button>
 </div>
 <p id="robot-count"></p>
 <p id="like-count"></p>
@@ -54,7 +54,7 @@
 </section>
 <section id="contact">
 <h2>Contact Us</h2>
-<form id="contact-form">
+<form id="contact-form" novalidate>
 <label for="name">Name</label>
 <input id="name" name="name" type="text">
 <label for="email">Email</label>
@@ -67,7 +67,7 @@
 </select>
 <label for="message">Message</label>
 <textarea id="message" name="message"></textarea>
-<button type="button" id="send-button" class="main-button">Send Message</button>
+<button type="submit" id="send-button" class="main-button">Send Message</button>
 <p id="form-message"></p>
 </form>
 </section>

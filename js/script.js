@@ -44,7 +44,7 @@ const robotCount = document.querySelector('#robot-count');
 const likeCount = document.querySelector('#like-count');
 const filterButtons = document.querySelectorAll('.filter-button');
 const themeButton = document.querySelector('#theme-button');
-const sendButton = document.getElementById('send-button');
+const contactForm = document.getElementById('contact-form');
 const formMessage = document.querySelector('#form-message');
 const formFields = document.querySelectorAll('#contact-form input, #contact-form select, #contact-form textarea');
 
@@ -86,6 +86,7 @@ function createCard(robot) {
   text.textContent = robot.description;
 
   const likeButton = document.createElement('button');
+  likeButton.type = 'button';
   likeButton.classList.add('like-button');
   likeButton.dataset.name = robot.name;
 
@@ -166,8 +167,9 @@ function showMessage(text, type) {
   formMessage.classList.add(type);
 }
 
-// Checks the contact form when Send Message is clicked
-function onSend() {
+// Checks the contact form when it is submitted (Send Message button or Enter key)
+function onSend(event) {
+  event.preventDefault();   // stop the page from reloading
   const name = document.querySelector('#name');
   const email = document.querySelector('#email');
   const message = document.querySelector('#message');
@@ -195,7 +197,7 @@ for (let field of formFields) {
 }
 
 themeButton.onclick = toggleTheme;
-sendButton.addEventListener('click', onSend);
+contactForm.addEventListener('submit', onSend);
 
 // 6. Start: show all robots when the page opens
 showRobots('All');
