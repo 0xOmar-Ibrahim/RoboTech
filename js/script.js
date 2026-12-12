@@ -55,14 +55,25 @@ let likedRobots = [];
 
 // 4. Functions
 
-// Runs when a Like button is clicked
+// Runs when a Like button is clicked: like or unlike (toggle)
 function onLike(event) {
   const button = event.currentTarget;
-  button.textContent = 'Liked';
-  button.classList.add('liked');
-  button.removeEventListener('click', onLike);
-  likedRobots.push(button.dataset.name);   // remember the liked robot
-  totalLikes = totalLikes + 1;
+  const name = button.dataset.name;
+
+  if (likedRobots.includes(name)) {
+    // Already liked: remove the like
+    const index = likedRobots.indexOf(name);
+    likedRobots.splice(index, 1);
+    button.textContent = 'Like';
+    button.classList.remove('liked');
+  } else {
+    // Not liked yet: add the like
+    likedRobots.push(name);
+    button.textContent = 'Liked';
+    button.classList.add('liked');
+  }
+
+  totalLikes = likedRobots.length;
   likeCount.textContent = 'Total likes: ' + totalLikes;
 }
 
@@ -90,14 +101,14 @@ function createCard(robot) {
   likeButton.classList.add('like-button');
   likeButton.dataset.name = robot.name;
 
-  // If this robot was liked before, keep it liked (fixes the double-like bug)
+  // Show the right state: keep a robot liked after the filter changes
   if (likedRobots.includes(robot.name)) {
     likeButton.textContent = 'Liked';
     likeButton.classList.add('liked');
   } else {
     likeButton.textContent = 'Like';
-    likeButton.addEventListener('click', onLike);
   }
+  likeButton.addEventListener('click', onLike);
 
   card.appendChild(image);
   card.appendChild(title);
