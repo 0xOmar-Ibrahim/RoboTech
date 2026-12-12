@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RoboTech | Robotics World</title>
 <meta name="description" content="Discover industrial, medical and educational robots.">
 <link rel="stylesheet" href="css/style.css">
+<!-- JavaScript way 3: external file -->
 <script src="js/script.js" defer></script>
 </head>
 <body>
@@ -22,6 +24,7 @@
 <div class="text">
 <h1>The World of Robotics</h1>
 <p id="welcome"></p>
+<!-- JavaScript way 1: inline (inside the onclick attribute) -->
 <button class="main-button" onclick="document.querySelector('#hero-note').textContent = 'A robot is a machine that can sense, think and act.'">What is a robot?</button>
 <p id="hero-note"></p>
 </div>
@@ -72,6 +75,7 @@
 <footer>
 <p>&copy; 2026 RoboTech. All rights reserved.</p>
 </footer>
+<!-- JavaScript way 2: internal (script inside the page) -->
 <script>
 const siteName = 'RoboTech';
 

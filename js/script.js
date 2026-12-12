@@ -1,3 +1,4 @@
+// 1. Robot data: an array of objects (one object for each robot)
 const robots = [
   {
     name: 'Robotic Arm',
@@ -37,27 +38,35 @@ const robots = [
   }
 ];
 
-const robotList = document.querySelector('#robot-list');
+// 2. Select the HTML elements we need (DOM selectors)
+const robotList = document.getElementById('robot-list');
 const robotCount = document.querySelector('#robot-count');
 const likeCount = document.querySelector('#like-count');
 const filterButtons = document.querySelectorAll('.filter-button');
 const themeButton = document.querySelector('#theme-button');
-const sendButton = document.querySelector('#send-button');
+const sendButton = document.getElementById('send-button');
 const formMessage = document.querySelector('#form-message');
 const formFields = document.querySelectorAll('#contact-form input, #contact-form select, #contact-form textarea');
 
+// 3. Variables that change while the page is open
 let totalLikes = 0;
 let isDark = false;
+let likedRobots = [];
 
+// 4. Functions
+
+// Runs when a Like button is clicked
 function onLike(event) {
   const button = event.currentTarget;
   button.textContent = 'Liked';
   button.classList.add('liked');
   button.removeEventListener('click', onLike);
+  likedRobots.push(button.dataset.name);   // remember the liked robot
   totalLikes = totalLikes + 1;
   likeCount.textContent = 'Total likes: ' + totalLikes;
 }
 
+// Builds one robot card and returns it
 function createCard(robot) {
   const card = document.createElement('div');
   card.classList.add('card');
@@ -78,8 +87,16 @@ function createCard(robot) {
 
   const likeButton = document.createElement('button');
   likeButton.classList.add('like-button');
-  likeButton.textContent = 'Like';
-  likeButton.addEventListener('click', onLike);
+  likeButton.dataset.name = robot.name;
+
+  // If this robot was liked before, keep it liked (fixes the double-like bug)
+  if (likedRobots.includes(robot.name)) {
+    likeButton.textContent = 'Liked';
+    likeButton.classList.add('liked');
+  } else {
+    likeButton.textContent = 'Like';
+    likeButton.addEventListener('click', onLike);
+  }
 
   card.appendChild(image);
   card.appendChild(title);
@@ -90,6 +107,7 @@ function createCard(robot) {
   return card;
 }
 
+// Shows only the robots of the chosen category
 function showRobots(category) {
   robotList.innerHTML = '';
   let count = 0;
@@ -104,6 +122,7 @@ function showRobots(category) {
   robotCount.textContent = 'Showing ' + count + ' robots';
 }
 
+// Runs when a filter button is clicked
 function onFilterClick(event) {
   const clicked = event.currentTarget;
 
@@ -115,6 +134,7 @@ function onFilterClick(event) {
   showRobots(clicked.textContent);
 }
 
+// Switches between light mode and dark mode
 function toggleTheme() {
   const body = document.querySelector('body');
 
@@ -129,6 +149,7 @@ function toggleTheme() {
   }
 }
 
+// Highlights a form field while the user is typing in it
 function onFocus(event) {
   event.currentTarget.classList.add('focused');
 }
@@ -137,6 +158,7 @@ function onBlur(event) {
   event.currentTarget.classList.remove('focused');
 }
 
+// Shows a red (error) or green (success) message under the form
 function showMessage(text, type) {
   formMessage.textContent = text;
   formMessage.classList.remove('error');
@@ -144,6 +166,7 @@ function showMessage(text, type) {
   formMessage.classList.add(type);
 }
 
+// Checks the contact form when Send Message is clicked
 function onSend() {
   const name = document.querySelector('#name');
   const email = document.querySelector('#email');
@@ -161,6 +184,7 @@ function onSend() {
   }
 }
 
+// 5. Connect the events to the functions (event listeners and handlers)
 for (let button of filterButtons) {
   button.addEventListener('click', onFilterClick);
 }
@@ -173,5 +197,6 @@ for (let field of formFields) {
 themeButton.onclick = toggleTheme;
 sendButton.addEventListener('click', onSend);
 
+// 6. Start: show all robots when the page opens
 showRobots('All');
 likeCount.textContent = 'Total likes: ' + totalLikes;
